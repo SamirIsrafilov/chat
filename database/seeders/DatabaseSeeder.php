@@ -29,8 +29,8 @@ class DatabaseSeeder extends Seeder
         $secret->users()->attach([$users[0]->id, $users[1]->id]);
 
 
-        $dm=Room::factory()->direct()->create();
-        $dm->users()->attach([$users[0]->id, $users[2]->id]);
+    $dm = Room::directBetween($users[0], $users[2]);
+    
 
 
         foreach([$general, $secret, $dm] as $room){

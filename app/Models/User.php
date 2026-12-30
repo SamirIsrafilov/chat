@@ -59,4 +59,13 @@ class User extends Authenticatable
     public function messages() : HasMany {
         return $this->hasMany(Message::class);
     }
+
+    public function initial():string{
+        return mb_strtoupper(mb_substr($this->name, 0,1));
+    }
+
+
+    public function avatarColor(): string{
+        return 'hsl(' . (($this->id * 47)%360) . ', 55%, 42%)';
+    }
 }

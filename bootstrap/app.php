@@ -15,5 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->respond(function ($response, $e, $request) {
+            // chat.js 419-u özü göstərir, ona görə JSON sorğularına toxunmuruq
+            if ($response->getStatusCode() === 419 && ! $request->expectsJson()) {
+                return back()
+                    ->withInput($request->only('email'))
+                    ->withErrors(['email' => 'Səhifənin vaxtı bitmişdi, yenidən cəhd edin.']);
+            }
+
+            return $response;
+        });
     })->create();

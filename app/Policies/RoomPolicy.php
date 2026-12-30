@@ -36,6 +36,9 @@ class RoomPolicy
     }
    
 
+    public function send(User $user, Room $room): bool{
+        return $room->isMember($user);
+    }
 
 
 }
