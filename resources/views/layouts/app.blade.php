@@ -31,6 +31,29 @@
 
         <div class="d-flex align-items-center gap-2 ms-auto">
             @auth
+                @php($bellCount = auth()->user()->unreadNotifications()->count())
+                <div class="dropdown me-2">
+                    <button type="button" id="bell" class="btn btn-quiet btn-sm position-relative"
+                            data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Bildirişlər"
+                            data-count="{{ $bellCount }}"
+                            data-list-url="{{ route('notifications.index') }}"
+                            data-read-url="{{ route('notifications.read') }}"
+                            data-rooms-url="{{ route('rooms.index') }}">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                            <path d="M3 11.5h10c-1-1-1.3-2.2-1.3-4.5a3.7 3.7 0 0 0-7.4 0c0 2.3-.3 3.5-1.3 4.5z"/>
+                            <path d="M6.7 14h2.6"/>
+                        </svg>
+                        <span id="bell-count" class="unread position-absolute top-0 start-100 translate-middle {{ $bellCount ? '' : 'd-none' }}">{{ $bellCount }}</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end p-0 overflow-hidden shadow"
+                         style="--bs-dropdown-bg: var(--panel); width: min(340px, calc(100vw - 2rem))">
+                        <div class="px-3 py-2 border-bottom fw-semibold">Bildirişlər</div>
+                        <div id="bell-list" class="overflow-y-auto" style="max-height: 60vh">
+                            <p class="text-secondary p-3 mb-0">Yüklənir...</p>
+                        </div>
+                    </div>
+                </div>
+
                 <span class="avatar avatar-sm" style="background: {{ auth()->user()->avatarColor() }}" aria-hidden="true">{{ auth()->user()->initial() }}</span>
                 <span class="user-name me-2">{{ auth()->user()->name }}</span>
             @endauth

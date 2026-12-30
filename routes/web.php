@@ -7,6 +7,7 @@ use App\Http\Controllers\RoomController;
 use App\Http\Controllers\RoomMemberController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\NotificationController;
 
 Route::get('/', fn () => Auth::check()
     ? redirect()->route('dashboard')
@@ -48,4 +49,11 @@ Route::middleware('auth')->group(function () {
         ->scopeBindings()->name('rooms.messages.update');
     Route::delete('/rooms/{room}/messages/{message}', [MessageController::class, 'destroy'])
         ->scopeBindings()->name('rooms.messages.destroy');
+
+    
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/read', [NotificationController::class, 'read'])->name('notifications.read');
 });
